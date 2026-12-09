@@ -6,11 +6,110 @@
 <meta name="claude:search" content="Personal academic website of Samiran Roy, Assistant Professor of Physics at the University of Barishal, Bangladesh. Lists research on oxide thin-film transistors and spray-pyrolyzed high-k dielectrics, publications, appointments, teaching and contact details. Includes an interactive cross-section of a thin-film transistor. Similar to a university faculty homepage or researcher portfolio.">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="description" content="Samiran Roy, Assistant Professor of Physics, University of Barishal. Oxide thin-film transistors, high-k dielectrics, neuromorphic electronics.">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 100 100%27%3E%3Ctext y=%27.9em%27 font-size=%2790%27%3E%E2%9A%9B%EF%B8%8F%3C/text%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Familjen+Grotesk:wght@500;600;700&family=Spectral:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="assets/css/style.css">
+<style>
+:root{
+  --bg:#F2F5F4;--surface:#FFFFFF;--ink:#14202A;--muted:#54616B;--line:#D3DBDC;--accent:#0B6E64;--accent-ink:#FFFFFF;
+  --l1:#9FB3BD;--l2:#5B6F7C;--l3:#8CC7E8;--l4:#2FA394;--l5:#E0A545;
+  --head:"Familjen Grotesk","Helvetica Neue",Arial,sans-serif;--body:"Spectral",Georgia,"Times New Roman",serif;
+  color-scheme:light;
+  box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);
+}
+@media (prefers-color-scheme:dark){
+  :root:not([data-theme="light"]){--bg:#0E1618;--surface:#142124;--ink:#E5ECEC;--muted:#9AA9AC;--line:#27373B;--accent:#4FC3B0;--accent-ink:#06201C;
+  --l1:#5F7480;--l2:#8A9DA8;--l3:#4C8DB0;--l4:#2FA394;--l5:#D79A36;color-scheme:dark}
+}
+:root[data-theme="dark"]{--bg:#0E1618;--surface:#142124;--ink:#E5ECEC;--muted:#9AA9AC;--line:#27373B;--accent:#4FC3B0;--accent-ink:#06201C;
+  --l1:#5F7480;--l2:#8A9DA8;--l3:#4C8DB0;--l4:#2FA394;--l5:#D79A36;color-scheme:dark}
+html{scroll-behavior:smooth;scroll-padding-top:calc(env(safe-area-inset-top,0px) + 70px)}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 18px/1.65 var(--body)}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);background:var(--bg);z-index:10}
+a{color:var(--accent);text-underline-offset:3px}
+a:focus-visible,button:focus-visible,[tabindex]:focus-visible{outline:3px solid var(--accent);outline-offset:3px;border-radius:4px}
+.wrap{max-width:1080px;margin:0 auto;padding:0 24px}
+header.nav{position:sticky;top:env(safe-area-inset-top,0px);z-index:11;background:var(--bg);border-bottom:1px solid var(--line)}
+.nav .wrap{display:flex;align-items:center;justify-content:space-between;gap:16px;height:58px}
+.brand{font:700 18px var(--head);color:var(--ink);text-decoration:none;white-space:nowrap}
+.nav ul{display:flex;gap:4px;list-style:none;margin:0;padding:0;overflow-x:auto}
+.nav li a{display:block;padding:8px 12px;font:500 15px var(--head);color:var(--muted);text-decoration:none;border-radius:6px;white-space:nowrap}
+.nav li a:hover{color:var(--ink);background:var(--surface)}
+.theme{font:500 14px var(--head);background:none;border:1px solid var(--line);color:var(--ink);border-radius:6px;padding:6px 10px;cursor:pointer}
+
+/* hero */
+.hero{padding:72px 0 64px;display:grid;grid-template-columns:1.15fr 1fr;gap:56px;align-items:center}
+.hero h1{font:700 clamp(40px,6vw,68px)/1.02 var(--head);letter-spacing:-.02em;margin:0 0 14px}
+.role{font:600 20px/1.35 var(--head);margin:0 0 4px}
+.aff{color:var(--muted);margin:0 0 22px}
+.lede{max-width:34em;margin:0 0 26px}
+.btns{display:flex;flex-wrap:wrap;gap:12px}
+.btn{font:600 16px var(--head);padding:11px 20px;border-radius:8px;text-decoration:none;border:1.5px solid var(--accent);color:var(--accent)}
+.btn.primary{background:var(--accent);color:var(--accent-ink)}
+.btn:hover{filter:brightness(1.08)}
+
+/* TFT stack */
+.stack{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:22px 22px 18px}
+.stack svg{width:100%;height:auto;display:block}
+.stack .layer{cursor:pointer}
+.stack .layer rect{stroke:var(--bg);stroke-width:2;transition:opacity .15s}
+.stack .layer text{font:600 13px var(--head);fill:var(--ink);pointer-events:none}
+.stack .layer.on rect{stroke:var(--ink);stroke-width:2.5}
+.stack .dim .layer:not(.on) rect{opacity:.55}
+.cap{min-height:6.6em;margin:14px 0 0;font-size:16px;line-height:1.55}
+.cap b{font-family:var(--head)}
+.hint{font:500 13px var(--head);color:var(--muted);margin:0 0 8px}
+
+/* sections */
+section{padding:56px 0;border-top:1px solid var(--line)}
+.row{display:grid;grid-template-columns:200px 1fr;gap:40px}
+h2{font:700 26px/1.2 var(--head);margin:0;letter-spacing:-.01em}
+h3{font:600 17px/1.35 var(--head);margin:0 0 2px}
+.row>div>*:first-child{margin-top:0}
+.tags{display:flex;flex-wrap:wrap;gap:10px;list-style:none;margin:0;padding:0}
+.tags li{background:var(--surface);border:1px solid var(--line);border-radius:999px;padding:6px 16px;font-size:16px}
+.skills{display:grid;gap:18px;margin-top:28px}
+.skills p{margin:0}
+.skills b{font-family:var(--head);display:block}
+.item{display:grid;grid-template-columns:150px 1fr;gap:20px;padding:14px 0;border-bottom:1px solid var(--line)}
+.item:last-child{border-bottom:0}
+.item .when{font:500 15px/1.5 var(--head);color:var(--muted)}
+.item p{margin:0;color:var(--muted);font-size:16px}
+.sub{font:600 14px var(--head);color:var(--muted);margin:34px 0 4px}
+.sub:first-child{margin-top:0}
+
+/* publications */
+.filters{display:flex;gap:8px;margin:0 0 18px}
+.filters button{font:600 15px var(--head);padding:7px 16px;border-radius:999px;border:1px solid var(--line);background:var(--surface);color:var(--ink);cursor:pointer}
+.filters button[aria-pressed="true"]{background:var(--accent);color:var(--accent-ink);border-color:var(--accent)}
+.pub{display:grid;grid-template-columns:56px 1fr;gap:16px;padding:16px 0;border-bottom:1px solid var(--line)}
+.pub .yr{font:600 15px var(--head);color:var(--muted)}
+.pub h3{font-weight:600;font-size:17px;margin-bottom:4px}
+.pub p{margin:0;font-size:16px;color:var(--muted)}
+.pub p strong{color:var(--ink)}
+.pub a{font:500 14px var(--head)}
+.badge{font:600 12px var(--head);background:var(--surface);border:1px solid var(--line);border-radius:4px;padding:1px 7px;color:var(--muted);margin-left:6px;vertical-align:2px}
+
+/* contact */
+.contact{display:grid;grid-template-columns:1fr 1fr;gap:28px}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:20px 22px}
+.card p{margin:0 0 4px;font-size:16px}
+footer{border-top:1px solid var(--line);padding:28px 0 40px;color:var(--muted);font:500 14px var(--head)}
+
+@media (max-width:860px){
+  .hero{grid-template-columns:1fr;gap:36px;padding-top:44px}
+  .row{grid-template-columns:1fr;gap:18px}
+  .contact{grid-template-columns:1fr}
+}
+@media (max-width:560px){
+  body{font-size:17px}
+  .item{grid-template-columns:1fr;gap:2px}
+  .pub{grid-template-columns:1fr;gap:2px}
+  .nav .brand{display:none}
+}
+</style>
 </head>
 <body>
 <header class="nav">
@@ -32,7 +131,6 @@
 <div class="wrap">
   <div class="hero">
     <div>
-      <img class="photo" src="assets/photo.jpg" alt="Portrait of Samiran Roy" width="132" height="132" onerror="this.remove()">
       <h1>Samiran Roy</h1>
       <p class="role">Assistant Professor of Physics</p>
       <p class="aff">Department of Physics, University of Barishal, Bangladesh</p>
@@ -171,7 +269,72 @@
 
 <footer><div class="wrap">© 2026 Samiran Roy. Department of Physics, University of Barishal.</div></footer>
 
-<script src="assets/js/publications.js"></script>
-<script src="assets/js/main.js"></script>
+<script>
+(function(){
+  /* theme toggle */
+  var root=document.documentElement,btn=document.getElementById('theme');
+  btn.addEventListener('click',function(){
+    var dark=root.getAttribute('data-theme')==='dark'||(!root.getAttribute('data-theme')&&matchMedia('(prefers-color-scheme: dark)').matches);
+    root.setAttribute('data-theme',dark?'light':'dark');
+  });
+
+  /* TFT stack */
+  var info={
+    sd:['Source and drain','Metal contacts that inject and collect charge. TFT transfer and output curves are measured across them.'],
+    ch:['Oxide semiconductor','IGZO and In₂O₃ channels carry the current. Mobility, subthreshold swing and bias-stress stability are judged here.'],
+    gi:['High-k gate insulator','The layer my doctoral work centres on: oxides such as HfAlO, MgZrO₃, AlOₓ and SiO₂, deposited by spray pyrolysis. A better insulator means lower operating voltage and lower power.'],
+    g:['Gate electrode','Controls the channel through the insulator. With a ferroelectric insulator, the gate stack can also store data and mimic a synapse.'],
+    sub:['Substrate','Rigid glass for displays, or polyimide (PI) for flexible and stretchable electronics.']
+  };
+  var stack=document.getElementById('stack'),cap=document.getElementById('cap'),layers=stack.querySelectorAll('.layer');
+  function pick(g){
+    layers.forEach(function(l){l.classList.remove('on')});
+    g.classList.add('on');stack.classList.add('dim');
+    var d=info[g.getAttribute('data-k')];
+    cap.innerHTML='<b>'+d[0]+'.</b> '+d[1];
+  }
+  layers.forEach(function(g){
+    g.addEventListener('click',function(){pick(g)});
+    g.addEventListener('keydown',function(e){if(e.key==='Enter'||e.key===' '){e.preventDefault();pick(g)}});
+  });
+
+  /* publications: [type, year, title, authors, venue, doi] */
+  var P=[
+    ['j',2026,'Low-Cost SiO₂ Gate Insulator for Amorphous IGZO Thin-Film Transistors with Enhanced Electrical Performance','Samiran Roy, Jewel Kumer Saha, Jin Jang','ACS Applied Electronic Materials. Published online 13 July 2026','10.1021/acsaelm.6c00830'],
+    ['j',2026,'Artificial Synaptic Device Based on Self-Aligned c-In₂O₃ TFTs With an Ultrathin MgO Interlayer','Samiran Roy, Jewel Kumer Saha, Jin Jang','Advanced Materials Technologies. Early View, e71145 (2026)','10.1002/admt.71145'],
+    ['j',2026,'Amorphous Hafnium-Aluminum Oxide and IGZO by Spray Pyrolysis for Low Power Thin Film Transistor Electronics','Samiran Roy, Jewel Kumer Saha, Jin Jang','Applied Surface Science, 730, 166327 (2026)',''],
+    ['j',2025,'High-Dielectric-Constant MgZrO₃ by Spray Pyrolysis for Thin-Film Transistors in Low-Power Electronics','Jewel Kumer Saha, Samiran Roy, Jin Jang','ACS Applied Electronic Materials, 7(4) (2025)','10.1021/acsaelm.4c02163'],
+    ['j',2025,'A Coplanar Crystalline InGaO Thin Film Transistor with SiO₂ Gate Insulator on ZrO₂ Ferroelectric Layer: A New Ferroelectric TFT Structure','Heonbang Lee, Md Mobaidul Islam, Jinbaek Bae, Myeonggi Jeong, Samiran Roy, Taebin Lim, Md Hasnat Rabbi, Jin Jang','Advanced Materials Technologies, 10(7), 2401075 (2025)','10.1002/admt.202401075'],
+    ['j',2025,'High Memory Window, Dual-Gate Amorphous InGaZnO Thin-Film Transistor with Ferroelectric Gate Insulator','Samiran Roy, Md Mobaidul Islam, Arqum Ali, Jewel Kumer Saha, Heonbang Lee, Abul Tooshil, Jin Jang','physica status solidi (a), 222(4), 2400638 (2025)','10.1002/pssa.202400638'],
+    ['j',2024,'High quality a-InGaZnO and a-ZrAlO deposited at 375 °C by spray pyrolysis for low voltage operation TFTs','Arqum Ali, Md Mobaidul Islam, Mohammad Masum Billah, Samiran Roy, Byeonggwan Kim, Md Hasnat Rabbi, Jin Jang','Materials Letters, 367, 136600 (2024)','10.1016/j.matlet.2024.136600'],
+    ['j',2023,'High performance, amorphous InGaZnO thin-film transistors with ferroelectric ZrO₂ gate insulator by one step annealing','Md Mehedi Hasan, Samiran Roy, Mohit, Eisuke Tokumitsu, Hye-Yong Chu, Sung Chul Kim, Jin Jang','Applied Surface Science, 611, 155533 (2023)','10.1016/j.apsusc.2022.155533'],
+    ['j',2021,'Adsorption properties of acetone, acetoacetic acid and beta-hydroxybutyric acid on armchair (8, 8) gallium nitride nanotube: A Density Functional Theory approach','Md. Matiur Rahman, Samiran Roy','Results in Surfaces and Interfaces, 3, 100012 (2021)','10.1016/j.rsurfi.2021.100012'],
+    ['j',2018,'Synthesis and optical characterization of CZTS thin films for absorber layer via spin coating technique','Nusrat Jahan, Farid Ahmed, Samiran Roy','Barisal University Journal, Part 1, 5(1–2) (2018)',''],
+    ['j',2017,'Design, simulation and implementation of a PIC16F877A microcontroller-based digital fare meter for cycle-rickshaw','Samiran Roy','Barisal University Journal, Part 1, 4(2) (2017)',''],
+    ['j',2014,'Study the characteristics of PV module using a sun simulator','Samiran Roy, Parimol Kumar Sarkar, Md. Rashedul Islam, Md. Ashikul Haque, Liton Kumar Biswas','International Journal of Engineering Research &amp; Technology, 3(4) (2014)',''],
+    ['c',2025,'P-159: High Performance, Flexible Ferroelectric Thin Film Transistor on PI Substrate','Samiran Roy, Jewel Kumer Saha, Junmi Lee, Heonbang Lee, Jin Jang','SID Symposium Digest of Technical Papers, 56(1), 2052–2055 (2025)','10.1002/sdtp.18631'],
+    ['c',2025,'P-87: Cost-Effective, High-k AlOₓ Dielectric by Spray Pyrolysis for LTPS and Oxide Thin-Film Transistors','Jewel Kumer Saha, Samiran Roy, Md Hasnat Rabbi, Yuna Kim, Hwang Chaeyeon, Seongbok Kang, Jin Jang','SID Symposium Digest of Technical Papers, 56(1), 1763–1766 (2025)','10.1002/sdtp.18549'],
+    ['c',2024,'22-3: Negative Capacitance ZAO/ZnO Ferroelectric Thin-Film Transistor for Neuromorphic Computing','Md Mobaidul Islam, Myeonggi Jeong, Arqum Ali, Jinbaek Bae, Samiran Roy, Jin Jang','SID Symposium Digest of Technical Papers, 55(1), 280–283 (2024)','10.1002/sdtp.17509'],
+    ['c',2024,'Ferroelectric TFTs for Next Generation Memory and Display','Jin Jang, Taebin Lim, Heonbang Lee, Samiran Roy','Proceedings of the International Display Workshops (IDW ’24), 31 (2024)','10.36463/idw.2024.1124'],
+    ['c',2023,'Ferroelectric Oxide TFTs on PI Substrate for Stretchable Electronics','Jin Jang, Samiran Roy, Chan Ju Park, Junmi Lee, Heonbang Lee','Proceedings of the International Display Workshops (IDW ’23), 30 (2023)','10.36463/idw.2023.0971'],
+    ['c',2022,'Low Temperature Ferroelectric Oxide TFTs for Display Application','Jin Jang, Md Mehedi Hasan, Samiran Roy','Proceedings of the International Display Workshops (IDW ’22), 29 (2022)','10.36463/idw.2022.0857']
+  ];
+  var box=document.getElementById('pubs');
+  function render(f){
+    box.innerHTML=P.filter(function(p){return f==='all'||p[0]===f}).map(function(p){
+      var a=p[3].replace('Samiran Roy','<strong>Samiran Roy</strong>');
+      var link=p[5]?' <a href="https://doi.org/'+p[5]+'" rel="noopener">DOI '+p[5]+'</a>':'';
+      return '<article class="pub"><span class="yr">'+p[1]+'</span><div><h3>'+p[2]+(f==='all'?'<span class="badge">'+(p[0]==='j'?'Journal':'Conference')+'</span>':'')+'</h3><p>'+a+'</p><p><em>'+p[4]+'</em>'+link+'</p></div></article>';
+    }).join('');
+  }
+  document.querySelectorAll('.filters button').forEach(function(b){
+    b.addEventListener('click',function(){
+      document.querySelectorAll('.filters button').forEach(function(x){x.setAttribute('aria-pressed',x===b?'true':'false')});
+      render(b.getAttribute('data-f'));
+    });
+  });
+  render('all');
+})();
+</script>
 </body>
 </html>
